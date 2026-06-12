@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>sign</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+
+
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+
+
+        
+            
+    </head>
+    <body>
+        <section id="header">
+            <a href="#">NiNi's SHOP</a>
+            <div>
+                <ul id="navbar">
+                    <li><a class="active" href="index.html">Home</a></li>
+                    <li><a  href="shop.html">Shop</a></li>
+                    <li><a  href="blog.html">Blog</a></li>
+                    
+                    <li><a  href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li id="lg-bag"><a href="mini-project.html"><i class="fa fa-shopping-bag" aria-hidden="true"></i></a></li>
+                      <a href="#" id="close"><i class="far fa-times"></i></a>
+                </ul>
+                
+            </div>
+                 
+            
+            
+            
+                </section>
+                <section id="center123">
+        <div class="mb-5">
+            <h3 class="mb-3">sign up</h3>
+            <input type="text" placeholder="fullname" id="nameInp" class="form-control mb-3">
+            <input type="text" placeholder="email" id="emailInp" class="form-control mb-3">
+            <input type="text" placeholder="username" id="userInp" class="form-control mb-3">
+            <input type="password" placeholder="password" id="passInp" class="form-control mb-3">
+            <button type="button" id="sub_btn" class="btn W-100 btn-outline-primary mb-3">sign up</button>
+            <a href="login.html" class="badge badge-secondary W-100 py-1">Already have an account</a>
+
+        </div>
+     
+
+    </section>
+      
+
+
+        <script type="module">
+            // Import the functions you need from the SDKs you need
+            import { initializeApp } from "https://www.gstatic.com/firebasejs/9.9.0/firebase-app.js";
+            
+            const firebaseConfig = {
+              apiKey: "AIzaSyAIm87CaBMLoumhl2ki4aBUa23X0yCegTI",
+              authDomain: "index-login-page.firebaseapp.com",
+              databaseURL: "https://index-login-page-default-rtdb.firebaseio.com",
+              projectId: "index-login-page",
+              storageBucket: "index-login-page.appspot.com",
+              messagingSenderId: "329216382601",
+              appId: "1:329216382601:web:bd1e304d5d13e2ce1cd858"
+            };
+          
+            // Initialize Firebase
+            const app = initializeApp(firebaseConfig);
+
+            import { getDatabase, ref, set, child, get }
+             from "https://www.gstatic.com/firebasejs/9.9.0/firebase-database.js";
+
+             const db = getDatabase();
+
+
+             //---------------------//
+const name = document.getElementById('nameInp');
+const email = document.getElementById('emailInp');
+const username = document.getElementById('userInp');
+const pass = document.getElementById('passInp');
+const submit = document.getElementById('sub_btn');
+
+ //-------------------------------------------------------//
+
+function isEmptyOrSpaces(str){
+    return str === null || str.match(/^ *$/) !== null;
+}
+
+
+
+ function Validation(){
+    let nameregex = /^[a-zA-Z]+$/;
+    let emailregex = /^[a-zA-Z0-9]+@(gmail|yahoo|outlook)\.com$/;
+    let userregex = /^[a-zA-a-zA-Z0-9]{5,}$/;
+
+    if(isEmptyOrSpaces(name.value) || isEmptyOrSpaces(email.value) || isEmptyOrSpaces(username.value) ||
+    isEmptyOrSpaces(pass.value)){
+        alert("you can't left any field empty")
+        return false;
+    }
+
+    if(!nameregex.test(name.value)){
+        alert("the name should only contain alphabets!");
+        return false;
+    }
+    if(!emailregex.test(email.value)){
+        alert("enter a valid email");
+        return false;
+    }
+
+    if(!userregex.test(username.value)){
+        alert("username can only be alphanumeric\n-username must be aleast 5 char\n-username cannot contain spaces");
+   return false;
+    }
+
+    return true;
+}
+//------------------------------------//
+
+function RegisterUser(){
+   if (!Validation()){
+return;
+   };
+    const dbRef = ref(db);
+
+    get(child(dbRef, "UsersList/"+ username.value)).then((snapshot)=>{
+
+        if(snapshot.exists()){
+            alert("account already exist!");
+        }
+
+      else{
+        set(ref(db, "UsersList/"+ username.value),
+        {
+fullname: name.value,
+email: email.value,
+username:username.value,
+password:encPass()
+        })
+        .then(()=>{
+            alert("user added successfully");
+        })
+        .catch((error)=>{
+            alert("error"+ error);
+        })
+      }
+
+    });
+}
+///-------///
+function encPass(){
+     var pass12 = CryptoJS.AES.encrypt(pass.value, pass.value);
+     return pass12.toString();
+}
+
+
+//-------------------//
+
+
+submit.addEventListener('click', RegisterUser);
+
+
+
+          </script>
+    </body>
+</html>
